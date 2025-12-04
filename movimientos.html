@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimientos - LogiTrack</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <h1><i class="fas fa-exchange-alt"></i> LogiTrack</h1>
+            <span class="navbar-subtitle">Movimientos de Inventario</span>
+        </div>
+        <div class="navbar-menu">
+            <a href="./dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="./bodegas.html"><i class="fas fa-warehouse"></i> Bodegas</a>
+            <a href="./productos.html"><i class="fas fa-box"></i> Productos</a>
+            <a href="./usuarios.html" class="admin-only" style="display:none;"><i class="fas fa-users"></i> Usuarios</a>
+            <a href="./auditoria.html" class="admin-only" style="display:none;"><i class="fas fa-history"></i> Auditoría</a>
+        </div>
+        <div class="navbar-right">
+            <span id="navbar-user" class="user-name">Usuario</span>
+            <span id="navbar-role" class="user-role">[ROLE]</span>
+            <button id="logout-btn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Salir</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>Movimientos de Inventario</h1>
+                <p class="subtitle">Registra entradas, salidas y transferencias</p>
+            </div>
+        </div>
+
+        <section class="section">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-success" id="btnNuevaEntrada">
+                    <i class="fas fa-arrow-down"></i> Nueva Entrada
+                </button>
+                <button class="btn btn-danger" id="btnNuevaSalida">
+                    <i class="fas fa-arrow-up"></i> Nueva Salida
+                </button>
+                <button class="btn btn-warning" id="btnNuevaTransferencia">
+                    <i class="fas fa-exchange-alt"></i> Nueva Transferencia
+                </button>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Bodega</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movimientosTable">
+                        <tr><td colspan="6" class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="modalForm" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Formulario</h3>
+                <button type="button" class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form id="formModal">
+                <div id="formFields"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="btnCancelForm">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/movimientos.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+<!-- Simple favicon embed as data URL in HTML instead of separate file -->
+<!-- This will be added to index.html and dashboard.html -->

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios - LogiTrack</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <h1><i class="fas fa-users"></i> LogiTrack</h1>
+            <span class="navbar-subtitle">Gestión de Usuarios</span>
+        </div>
+        <div class="navbar-menu">
+            <a href="./dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="./bodegas.html"><i class="fas fa-warehouse"></i> Bodegas</a>
+            <a href="./productos.html"><i class="fas fa-box"></i> Productos</a>
+            <a href="./movimientos.html"><i class="fas fa-exchange-alt"></i> Movimientos</a>
+            <a href="./auditoria.html"><i class="fas fa-history"></i> Auditoría</a>
+        </div>
+        <div class="navbar-right">
+            <span id="navbar-user" class="user-name">Usuario</span>
+            <span id="navbar-role" class="user-role">[ROLE]</span>
+            <button id="logout-btn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Salir</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>Gestión de Usuarios</h1>
+                <p class="subtitle">Administra los usuarios del sistema (ADMIN)</p>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="filters-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input 
+                        type="text" 
+                        id="buscarInput" 
+                        placeholder="Ingresa username..."
+                        class="input-search"
+                    >
+                </div>
+                <button class="btn btn-secondary" id="btnBuscar">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+                <button class="btn btn-primary" id="btnCrearUsuario">
+                    <i class="fas fa-plus"></i> Nuevo Usuario
+                </button>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Rol</th>
+                            <th>Email</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usuariosTable">
+                        <tr><td colspan="5" class="loading">Usa la búsqueda para encontrar usuarios</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="modalForm" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Formulario</h3>
+                <button type="button" class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form id="formModal">
+                <div id="formFields"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="btnCancelForm">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/usuarios.js"></script>
+</body>
+</html>

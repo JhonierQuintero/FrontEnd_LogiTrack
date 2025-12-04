@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoría - LogiTrack</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <h1><i class="fas fa-history"></i> LogiTrack</h1>
+            <span class="navbar-subtitle">Registro de Auditoría</span>
+        </div>
+        <div class="navbar-menu">
+            <a href="./dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="./bodegas.html"><i class="fas fa-warehouse"></i> Bodegas</a>
+            <a href="./productos.html"><i class="fas fa-box"></i> Productos</a>
+            <a href="./movimientos.html"><i class="fas fa-exchange-alt"></i> Movimientos</a>
+            <a href="./usuarios.html"><i class="fas fa-users"></i> Usuarios</a>
+        </div>
+        <div class="navbar-right">
+            <span id="navbar-user" class="user-name">Usuario</span>
+            <span id="navbar-role" class="user-role">[ROLE]</span>
+            <button id="logout-btn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Salir</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>Registro de Auditoría</h1>
+                <p class="subtitle">Historial completo de cambios en el sistema (ADMIN)</p>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Usuario</th>
+                            <th>Tipo Operación</th>
+                            <th>Tabla</th>
+                            <th>Fecha</th>
+                            <th>Detalles</th>
+                        </tr>
+                    </thead>
+                    <tbody id="auditoriasTable">
+                        <tr><td colspan="6" class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/auditoria.js"></script>
+</body>
+</html>
