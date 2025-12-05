@@ -1,4 +1,4 @@
-const API_BASE_URL = 'https://backend-logitrack.onrender.com';
+const API_BASE_URL = 'https://backend-logitrack.onrender.com/api';
 
 const api = {
     // ==================== AUTENTICACIÓN ====================
